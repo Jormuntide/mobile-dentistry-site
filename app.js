@@ -92,6 +92,69 @@ function resetForm() {
     formSuccess.style.display = 'none';
 }
 
+// ============================================
+// PROVIDER SIGN-UP → GOOGLE SHEETS
+// ============================================
+
+// ⚠️ REPLACE THIS with your Google Apps Script Web App URL
+// See GOOGLE_SHEETS_SETUP.md for instructions
+const GOOGLE_SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+
+const providerForm = document.getElementById('providerForm');
+const providerSubmitBtn = document.getElementById('providerSubmitBtn');
+const providerSuccess = document.getElementById('providerSuccess');
+
+providerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Disable button & show loading
+    const btnText = providerSubmitBtn.querySelector('.btn-text');
+    const btnLoading = providerSubmitBtn.querySelector('.btn-loading');
+    providerSubmitBtn.disabled = true;
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline';
+
+    // Gather form data
+    const providerData = {
+        name: document.getElementById('providerName').value.trim(),
+        email: document.getElementById('providerEmail').value.trim(),
+        phone: document.getElementById('providerPhone').value.trim(),
+        location: document.getElementById('providerLocation').value.trim(),
+        specialty: document.getElementById('providerSpecialty').value,
+        license: document.getElementById('providerLicense').value.trim(),
+        submittedAt: new Date().toISOString()
+    };
+
+    try {
+        // Send to Google Sheets via Apps Script
+        const response = await fetch(GOOGLE_SHEETS_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(providerData)
+        });
+
+        // Show success (no-cors always returns opaque response)
+        providerForm.style.display = 'none';
+        providerSuccess.style.display = 'block';
+        providerSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    } catch (error) {
+        console.error('Error submitting provider info:', error);
+        alert('Something went wrong. Please try again or email us at hello@caresmile.com');
+    } finally {
+        providerSubmitBtn.disabled = false;
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+    }
+});
+
+function resetProviderForm() {
+    providerForm.reset();
+    providerForm.style.display = 'block';
+    providerSuccess.style.display = 'none';
+}
+
 // --- SMOOTH SCROLL for Safari ---
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {

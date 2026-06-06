@@ -21,6 +21,7 @@
                 <li><a href="#services">Services</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#providers">For Providers</a></li>
                 <li><a href="#book" class="btn-nav">Book Now</a></li>
             </ul>
         </div>
@@ -257,8 +258,98 @@
             </div>
         </div>
     </section>
+    <!-- PROVIDER SIGN-UP -->
+    <section class="providers" id="providers">
+        <div class="section-container">
+            <span class="section-badge">Join Our Network</span>
+            <h2>Are You a <span class="highlight">Dental Provider?</span></h2>
+            <p class="section-subtitle">Join CareSmile's network of mobile dentists and reach patients who need care most. We handle scheduling, billing, and logistics — you just focus on great dentistry.</p>
+            <div class="provider-grid">
+                <div class="provider-benefits">
+                    <div class="provider-benefit">
+                        <span class="benefit-icon">📋</span>
+                        <div>
+                            <strong>We Handle Scheduling</strong>
+                            <p>Patient bookings, confirmations, and reminders — all managed for you.</p>
+                        </div>
+                    </div>
+                    <div class="provider-benefit">
+                        <span class="benefit-icon">💰</span>
+                        <div>
+                            <strong>Insurance & Billing</strong>
+                            <p>We process insurance claims so you get paid faster.</p>
+                        </div>
+                    </div>
+                    <div class="provider-benefit">
+                        <span class="benefit-icon">🗺️</span>
+                        <div>
+                            <strong>Route Optimization</strong>
+                            <p>Smart scheduling minimizes drive time between patients.</p>
+                        </div>
+                    </div>
+                    <div class="provider-benefit">
+                        <span class="benefit-icon">📈</span>
+                        <div>
+                            <strong>Grow Your Practice</strong>
+                            <p>Access a steady stream of patients without marketing costs.</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="provider-form" id="providerForm">
+                    <h3>Sign Up as a Provider</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerName">Full Name *</label>
+                            <input type="text" id="providerName" name="name" placeholder="Dr. Jane Smith" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerEmail">Email Address *</label>
+                            <input type="email" id="providerEmail" name="email" placeholder="jane@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerPhone">Phone Number *</label>
+                            <input type="tel" id="providerPhone" name="phone" placeholder="(555) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerLocation">Practice Location *</label>
+                            <input type="text" id="providerLocation" name="location" placeholder="City, State" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="providerSpecialty">Specialty</label>
+                        <select id="providerSpecialty" name="specialty">
+                            <option value="">Select your specialty...</option>
+                            <option value="general">General Dentistry</option>
+                            <option value="pediatric">Pediatric Dentistry</option>
+                            <option value="oral-surgery">Oral Surgery</option>
+                            <option value="endodontics">Endodontics</option>
+                            <option value="prosthodontics">Prosthodontics</option>
+                            <option value="periodontics">Periodontics</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="providerLicense">License Number</label>
+                        <input type="text" id="providerLicense" name="license" placeholder="State license #">
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit" id="providerSubmitBtn">
+                        <span class="btn-text">Join CareSmile Network →</span>
+                        <span class="btn-loading" style="display:none;">Submitting...</span>
+                    </button>
+                    <p class="form-note">🔒 Your info is secure. We'll review your application and reach out within 48 hours.</p>
+                </form>
+                <div class="form-success" id="providerSuccess" style="display:none;">
+                    <div class="success-icon">🎉</div>
+                    <h3>Welcome to CareSmile!</h3>
+                    <p>Your provider application has been received. Our team will review it and contact you within 48 hours.</p>
+                    <button class="btn-secondary" onclick="resetProviderForm()">Submit Another</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-grid">
@@ -272,6 +363,7 @@
                         <li><a href="#services">Services</a></li>
                         <li><a href="#how-it-works">How It Works</a></li>
                         <li><a href="#about">About Us</a></li>
+                        <li><a href="#providers">For Providers</a></li>
                         <li><a href="#book">Book Appointment</a></li>
                     </ul>
                 </div>
